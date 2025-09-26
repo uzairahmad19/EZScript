@@ -1,0 +1,11 @@
+// test.ezs
+var a = 1;
+var b = 2;
+var result = a + b;
+
+print "The result of a + b is:";
+print result; // Should print 3
+
+result = result * 10;
+print "After multiplying by 10, it is:";
+print result; // Should print 30
