@@ -1,132 +1,105 @@
-# EZScript
+# EZScript 🚀
 
-EZScript is a lightweight, Java-based interpreter for a custom scripting language. It provides a simple foundation for understanding how programming languages work, featuring a hand-written scanner, recursive descent parser, and a tree-walking interpreter.
+**A robust, hand-crafted programming language interpreter built in Java, featuring an AI-powered "Natural Language to Code" engine.**
 
-## Features
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
+![Gemini AI](https://img.shields.io/badge/Gemini_AI-8E75B2?style=for-the-badge&logo=google&logoColor=white)
+![Design Patterns](https://img.shields.io/badge/Design_Patterns-Visitor-blue?style=for-the-badge)
 
-Currently, EZScript supports the following core language features:
+## 📖 Overview
 
-* **Data Types**:
-  * **Numbers**: Double-precision floating point numbers (e.g., `10`, `3.14`).
-  * **Strings**: Text enclosed in double quotes (e.g., `"Hello World"`).
-  * **Booleans**: `true` and `false`.  
-  * **Nil**: Represents a null value (`nil`).
+EZScript is a dynamically typed scripting language implemented from scratch in Java. Unlike standard interpreters, EZScript bridges the gap between traditional coding and modern AI by integrating a **Generative AI pipeline**. Users can choose to write raw EZScript code or use the **AI Mode**, which translates English commands into executable script in real-time.
 
+This project demonstrates deep understanding of compiler design, recursive descent parsing, tree-walk interpretation, and REST API integration.
 
-* **Arithmetic Operations**: Addition (`+`), Subtraction (`-`), Multiplication (`*`), Division (`/`).
-  * *Note: The `+` operator also supports string concatenation.*
+## ✨ Key Features
 
+### 🧠 Core Language Architecture
+* **Lexical Analysis (Scanner):** Tokenizes source code, handling keywords, literals, and operators.
+* **Recursive Descent Parser:** A hand-written parser that constructs an Abstract Syntax Tree (AST) without using external parser generators (like ANTLR).
+* **Tree-Walk Interpreter:** Executes the AST using the **Visitor Design Pattern** for modularity and type safety.
+* **Scope & Environment:** Implements lexical scoping with support for global and block-level local variables (`{ ... }`), handling variable shadowing and closures.
 
-* **Comparison Operations**: Equality (`==`, `!=`) and Relational (`<`, `<=`, `>`, `>=`).
-* **Logical Operations**: Unary negation (`!`) and boolean logic.
-* **Variables**:
-  * Dynamic typing.
-  * Variable declaration using `var`.
-  * Variable assignment and reassignment.
+### 🤖 AI Integration (The "Magic" Part)
+* **Natural Language Processing:** Integrates with **Google's Gemini 2.5 Flash API** to transpile English prompts into valid EZScript syntax.
+* **Robust JSON Handling:** Uses `Google Gson` for type-safe serialization and deserialization of API payloads.
+* **Secure Configuration:** Implements `Dotenv` to manage sensitive API keys via environment variables, ensuring security best practices.
 
+## 🏗️ Architecture
 
-* **Input/Output**: `print` statement for outputting to the console.
-* **Execution Modes**:
-  * **REPL (Read-Eval-Print Loop)**: Interactive shell for line-by-line execution.
-  * **File Execution**: Run `.ezs` script files directly.
+The application follows a strict pipeline architecture:
 
+1.  **Input:** User types `var x = 10 + 5;` (or asks AI to do it).
+2.  **Scanner:** Converts text to `Token` objects (IDENTIFIER, EQUAL, NUMBER, etc.).
+3.  **Parser:** Matches tokens against grammar rules to create `Expr` and `Stmt` objects.
+4.  **Resolver/Interpreter:** Traverses the tree.
+    * *Expression Visitor:* Evaluates math (`Binary`), logic (`Unary`), and groupings.
+    * *Statement Visitor:* Execute side effects (Variable definition, Print).
 
+## 🚀 Getting Started
 
-## Requirements
+### Prerequisites
+* Java Development Kit (JDK) 11 or higher.
+* A Google Gemini API Key.
 
-* **Java Development Kit (JDK)**: Version 17 or higher.
+### Dependencies
+* `com.google.code.gson:gson` (JSON Parsing)
+* `io.github.cdimascio:dotenv-java` (Environment Variables)
 
-## Project Structure
+### Installation
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/uzairahmad19/EZScript.git
+    cd EZScript
+    ```
 
-The source code is organized in the `com.ezscript` package:
+2.  **Configure Security:**
+    Create a `.env` file in the `src` root directory and add your API key:
+    ```env
+    API_KEY=AIzaSy...YourKeyHere
+    ```
 
-* **`EZScript.java`**: The main entry point. Handles arguments to determine if it should run in REPL mode or file mode.
-* **`Scanner.java`**: Tokenizes source code, handling keywords, literals, and operators.
-* **`Parser.java`**: A recursive descent parser that converts tokens into abstract syntax tree (AST) nodes.
-* **`Interpreter.java`**: Walks the AST to execute the program logic and manage runtime state.
-* **`Expr.java`** & **`Stmt.java`**: Define the grammar structure for Expressions and Statements.
-* **`Environment.java`**: Manages variable scopes and storage.
+3.  **Compile and Run:**
+    ```bash
+    javac -d bin -cp "lib/*" src/com/ezscript/*.java
+    java -cp "bin:lib/*" com.ezscript.EZScript
+    ```
 
-## Installation & Build
+## 🎮 Usage
 
-1. **Clone the repository:**
-```bash
-git clone https://github.com/uzairahmad19/ezscript.git
-cd ezscript
-
-```
-
-
-2. **Compile the source code:**
-```bash
-javac -d out src/com/ezscript/*.java
-
-```
-
-
-
-## Usage
-
-### Running the REPL
-
-To start the interactive shell, run the program without arguments:
-
-```bash
-java -cp out com.ezscript.EZScript
-
-```
-
-*Output:*
+Upon launching, EZScript offers a CLI Menu:
 
 ```text
-> var x = 10;
-> print x * 2;
-20.0
->
+=========================================
+       Welcome to EZScript Shell         
+=========================================
+Choose your mode:
+ 1) Standard Mode (Type EZScript code directly)
+ 2) AI Mode       (Type English, AI writes code)
+Mode 1: Standard REPL
+Ideal for testing language syntax manually.
 
+EZ> var a = 10;
+EZ> var b = 20;
+EZ> print a + b;
+30.0
+
+Mode 2: AI-Powered Coding
+Ideal for natural language interaction.
+
+User> Create a variable named score set to 100
+AI Thinking...
+Generated: var score = 100;
+
+User> Check if score is greater than 50 and print "Win"
+AI Thinking...
+Generated: if (score > 50) print "Win";
+Win
 ```
 
-### Running a Script
+## 🛠️ Technical Implementation Details
+* **Error Handling**: Custom RuntimeError and synchronization logic in the parser prevent the interpreter from crashing on syntax errors, allowing for a smooth REPL experience.
 
-To execute a file (e.g., `test.ezs`), pass the file path as an argument:
+* **Prompt Engineering**: The LLMClient constructs a structured JSON payload with specific "system instructions" to ensure the AI outputs strict code without conversational filler.
 
-```bash
-java -cp out com.ezscript.EZScript test.ezs
-
-```
-
-## Syntax Example
-
-Here is an example script (`test.ezs`) demonstrating variables, arithmetic, and printing:
-
-```javascript
-// Define variables
-var a = 1;
-var b = 2;
-
-// Perform arithmetic
-var result = a + b;
-
-// Output results
-print "The result of a + b is:";
-print result; // Output: 3
-
-// Reassignment and multiplication
-result = result * 10;
-print "After multiplying by 10, it is:";
-print result; // Output: 30
-
-```
-
-## Roadmap / Unimplemented Features
-
-The scanner currently reserves keywords for features that are not yet fully implemented in the parser or interpreter, including:
-
-* Control flow (`if`, `else`, `while`, `for`)
-* Functions (`fun`, `return`)
-* Classes (`class`, `this`, `super`)
-* Logical operators (`and`, `or`)
-
-## License
-
-This project is open-source.
+* **Modularity**: The project separates concerns strictly—Lexing, Parsing, and Interpreting are in isolated classes, adhering to the Single Responsibility Principle.
