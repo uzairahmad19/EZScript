@@ -12,7 +12,6 @@ abstract class Stmt {
 
     abstract <R> R accept(Visitor<R> visitor);
 
-    // --- NESTED STATEMENT CLASSES ---
 
     static class Block extends Stmt {
         final List<Stmt> statements;

@@ -35,7 +35,7 @@ class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
                 checkNumberOperand(expr.operator, right);
                 return -(double)right;
         }
-        return null; // Unreachable
+        return null;
     }
 
     @Override
