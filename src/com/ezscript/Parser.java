@@ -1,11 +1,8 @@
-// src/com/ezscript/Parser.java
-
 package com.ezscript;
 
 import java.util.ArrayList;
 import java.util.List;
 
-// No changes needed for the imports
 
 class Parser {
     private static class ParseError extends RuntimeException {}
@@ -28,7 +25,7 @@ class Parser {
     // --- MAIN GRAMMAR RULE METHODS ---
 
     private Expr expression() {
-        // CHANGED: Start with assignment, which is the lowest precedence.
+        //Start with assignment, which is the lowest precedence.
         return assignment();
     }
 
@@ -44,7 +41,6 @@ class Parser {
 
     private Stmt statement() {
         if (match(TokenType.PRINT)) return printStatement();
-        // Blocks will be handled later.
         return expressionStatement();
     }
 
@@ -70,7 +66,7 @@ class Parser {
         return new Stmt.Expression(expr);
     }
 
-    // NEW: Handles assignment expressions like 'a = 10'.
+    // Handles assignment expressions like 'a = 10'.
     private Expr assignment() {
         Expr expr = equality(); // Parse the left-hand side.
 
@@ -148,7 +144,7 @@ class Parser {
             return new Expr.Literal(previous().literal);
         }
 
-        // NEW: Handle identifiers as variable expressions.
+        // NHandle identifiers as variable expressions.
         if (match(TokenType.IDENTIFIER)) {
             return new Expr.Variable(previous());
         }
@@ -161,8 +157,6 @@ class Parser {
 
         throw error(peek(), "Expect expression.");
     }
-
-    // --- HELPER AND ERROR HANDLING METHODS (Unchanged) ---
 
     private boolean match(TokenType... types) {
         for (TokenType type : types) {

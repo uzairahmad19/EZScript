@@ -1,6 +1,5 @@
 package com.ezscript;
 
-import java.util.List;
 
 abstract class Expr {
     // The Visitor interface. An implementation will have visit methods for each expression type.
@@ -16,7 +15,6 @@ abstract class Expr {
     // Each subclass must implement this method.
     abstract <R> R accept(Visitor<R> visitor);
 
-    // --- NESTED EXPRESSION CLASSES ---
 
     static class Binary extends Expr {
         final Expr left;
